@@ -1,0 +1,30 @@
+{
+  "name": "job-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finds, scores and tailors remote QA jobs, pre-fills application forms, and leaves the final submit to a human.",
+  "scripts": {
+    "discover": "tsx src/cli.ts discover",
+    "score": "tsx src/cli.ts score",
+    "list": "tsx src/cli.ts list",
+    "tailor": "tsx src/cli.ts tailor",
+    "pdf": "tsx src/cli.ts pdf",
+    "prefill": "tsx src/cli.ts prefill",
+    "probe": "tsx src/cli.ts probe",
+    "mark": "tsx src/cli.ts mark",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

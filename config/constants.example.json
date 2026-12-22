@@ -1,0 +1,44 @@
+{
+  "profile": {
+    "firstName": "First",
+    "lastName": "Last",
+    "email": "you@example.com",
+    "phone": "+00 000 000 0000",
+    "city": "City",
+    "country": "Country",
+    "linkedin": "https://www.linkedin.com/in/your-handle",
+    "website": "https://example.com",
+    "github": ""
+  },
+  "answers": {
+    "sponsorship": { "eu": "No", "uk": "ASK", "us": "ASK", "other": "ASK" },
+    "workAuthorization": { "eu": "TODO", "uk": "TODO", "us": "TODO", "other": "TODO" },
+    "noticePeriod": "TODO",
+    "salaryExpectation": { "currency": "EUR", "min": "TODO", "target": "TODO" },
+    "willingToRelocate": "Yes",
+    "howDidYouHear": "Company careers page"
+  },
+  "customAnswers": [
+    { "match": "gender|race|ethnic|veteran|disabilit", "answer": "Decline to self-identify" }
+  ],
+  "search": {
+    "titleInclude": ["\\bqa\\b", "sdet", "test automation"],
+    "titleExclude": ["junior", "intern", "manual"],
+    "locationAllow": ["remote", "europe", "emea", "\\beu\\b"],
+    "locationDeny": ["us only", "united states only"],
+    "descriptionDeny": ["us work authorization required"],
+    "ashby": [],
+    "greenhouse": [],
+    "lever": [],
+    "remotive": true,
+    "remoteok": true,
+    "himalayas": true,
+    "jobicy": true
+  },
+  "files": {
+    "masterResume": "data/master-resume.md",
+    "defaultResumePdf": "data/Resume.pdf"
+  },
+  "llm": { "command": "claude", "model": "", "minScore": 60 },
+  "politeDelayMs": 1500
+}

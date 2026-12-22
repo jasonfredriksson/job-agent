@@ -1,0 +1,7 @@
+node_modules/
+constants.json
+.env
+data/jobs.json
+data/applications.csv
+out/
+*.log
