@@ -39,17 +39,23 @@ async function discover(): Promise<void> {
     await sleep(c.politeDelayMs);
   }
   // Auto-discover ATS slugs from generic board results and fetch their full boards
-  const knownAshby = new Set(s.ashby);
-  const knownGreenhouse = new Set(s.greenhouse);
-  const knownLever = new Set(s.lever);
+  const knownAshby = new Set(s.ashby.map(x => x.toLowerCase()));
+  const knownGreenhouse = new Set(s.greenhouse.map((x: string) => x.toLowerCase()));
+  const knownLever = new Set(s.lever.map((x: string) => x.toLowerCase()));
+  // Keep original-case arrays for saving back
+  const ashbyArr = [...s.ashby];
+  const greenhouseArr = [...s.greenhouse];
+  const leverArr = [...s.lever];
   let autoDiscovered = 0;
   for (const j of jobs) {
     for (const url of [j.url, j.applyUrl]) {
       const hit = url ? extractAtsSlug(url) : null;
       if (!hit) continue;
       const known = hit.type === "ashby" ? knownAshby : hit.type === "greenhouse" ? knownGreenhouse : knownLever;
-      if (known.has(hit.slug)) continue;
-      known.add(hit.slug);
+      if (known.has(hit.slug.toLowerCase())) continue;
+      known.add(hit.slug.toLowerCase());
+      const arr = hit.type === "ashby" ? ashbyArr : hit.type === "greenhouse" ? greenhouseArr : leverArr;
+      arr.push(hit.slug);
       const fetcher = hit.type === "ashby" ? fetchAshby : hit.type === "greenhouse" ? fetchGreenhouse : fetchLever;
       try {
         const got = await fetcher(hit.slug);
@@ -61,9 +67,9 @@ async function discover(): Promise<void> {
     }
   }
   if (autoDiscovered > 0) {
-    c.search.ashby = [...knownAshby];
-    c.search.greenhouse = [...knownGreenhouse];
-    c.search.lever = [...knownLever];
+    c.search.ashby = ashbyArr;
+    c.search.greenhouse = greenhouseArr;
+    c.search.lever = leverArr;
     saveConstants(c);
     console.log(`  Saved ${autoDiscovered} new ATS slug(s) to constants.json`);
   }
